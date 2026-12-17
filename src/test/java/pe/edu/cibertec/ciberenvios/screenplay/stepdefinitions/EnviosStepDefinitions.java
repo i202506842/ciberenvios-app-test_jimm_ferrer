@@ -23,6 +23,8 @@ import java.util.Map;
 import static net.serenitybdd.screenplay.actors.OnStage.theActorInTheSpotlight;
 import static net.serenitybdd.screenplay.matchers.WebElementStateMatchers.isVisible;
 
+import pe.edu.cibertec.ciberenvios.screenplay.tasks.AnularEnvio;
+import pe.edu.cibertec.ciberenvios.screenplay.tasks.RastrearEnvioPorCodigo;
 public class EnviosStepDefinitions {
 
     @Given("que Ana ingresó a CiberEnvíos")
@@ -100,6 +102,44 @@ public class EnviosStepDefinitions {
                         .forNoMoreThan(30).seconds(),
 
                 Ensure.that(EnviosPage.MAPA).isDisplayed()
+        );
+    }
+    @When("rastrea el envío {string}")
+    public void rastreaEnvioPorCodigo(String codigo) {
+        theActorInTheSpotlight().attemptsTo(
+                RastrearEnvioPorCodigo.conCodigo(codigo)
+        );
+    }
+
+    @When("anula el envío")
+    public void anulaElEnvio() {
+        theActorInTheSpotlight().attemptsTo(
+                AnularEnvio.confirmando()
+        );
+    }
+
+    @When("intenta anularlo")
+    public void intentaAnularlo() {
+        theActorInTheSpotlight().attemptsTo(
+                AnularEnvio.intentando()
+        );
+    }
+
+    @Then("debería ver el mensaje de anulación {string}")
+    public void verificaMensajeAnulacion(String mensaje) {
+        theActorInTheSpotlight().attemptsTo(
+                WaitUntil.the(EnviosPage.ERROR_ANULAR, isVisible())
+                        .forNoMoreThan(10).seconds(),
+                Ensure.that(Envio.mensajeAnulacion())
+                        .isEqualTo(mensaje)
+        );
+    }
+
+    @Then("el envío debería conservar el estado {string}")
+    public void verificaEstadoConservado(String estado) {
+        theActorInTheSpotlight().attemptsTo(
+                Ensure.that(Envio.estado())
+                        .isEqualTo(estado)
         );
     }
 }

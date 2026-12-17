@@ -117,4 +117,11 @@ public class EnviosPage {
     public static final Target MAPA =
             Target.the("mapa de la ruta")
                     .located(AppiumBy.id("bloque_mapa"));
+    public static final Target BTN_ANULAR =
+            Target.the("botón anular envío")
+                    .located(AppiumBy.id("btn_anular"));
+
+    public static final Target ERROR_ANULAR =
+            Target.the("mensaje de error de anulación")
+                    .located(AppiumBy.id("err_anular"));
 }

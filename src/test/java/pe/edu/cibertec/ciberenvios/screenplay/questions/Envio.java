@@ -22,4 +22,8 @@ public class Envio {
         return Text.of(EnviosPage.CODIGO_DETALLE)
                 .describedAs("el código del envío");
     }
+    public static Question<String> mensajeAnulacion() {
+        return Text.of(EnviosPage.ERROR_ANULAR)
+                .describedAs("mensaje de anulación");
+    }
 }
